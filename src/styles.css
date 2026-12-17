@@ -95,7 +95,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .exercise-guide{position:relative;overflow:hidden;margin:16px 0 18px;padding:13px 14px 12px;border:1px solid rgba(158,168,255,.2);border-radius:20px;background:linear-gradient(145deg,rgba(12,19,54,.96),rgba(5,9,28,.98));box-shadow:inset 0 1px rgba(255,255,255,.055)}
 .guide-label{display:flex;justify-content:space-between;align-items:center;color:#c1c9ff;font-size:8px;font-weight:800;letter-spacing:1.35px}
 .guide-label i{font-style:normal;color:#83e6bd;font-size:7px;letter-spacing:1px}
-.exercise-guide-visual{width:100%;aspect-ratio:1.55;max-height:220px;margin:7px auto 5px;border-radius:13px;background-image:url('/images/exercise-guide-atlas.webp');background-repeat:no-repeat;background-size:300% 200%;background-color:#050918}
+.exercise-guide-visual{width:min(100%,220px);aspect-ratio:1;max-height:none;margin:7px auto 5px;border-radius:13px;background-image:url('/images/exercise-guide-atlas.webp');background-repeat:no-repeat;background-size:300% 200%;background-color:#050918}
 .guide-wall-sit .exercise-guide-visual{background-position:0 0}
 .guide-plank .exercise-guide-visual{background-position:50% 0}
 .guide-glute-bridge .exercise-guide-visual{background-position:100% 0}
@@ -104,5 +104,5 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .guide-bird-dog .exercise-guide-visual{background-position:100% 100%}
 .exercise-guide p{margin:0;text-align:center;color:#c3cbe8;font-size:10px;line-height:1.55}
 .exercise-guide.compact{max-width:410px;margin:18px auto 4px;padding:10px 12px 9px}
-.exercise-guide.compact .exercise-guide-visual{max-height:170px}
+.exercise-guide.compact .exercise-guide-visual{width:min(100%,170px)}
 .exercise-guide.compact p{font-size:9px}
