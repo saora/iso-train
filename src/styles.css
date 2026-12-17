@@ -90,3 +90,34 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
  .routine-card{max-width:100%}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+/* Animated 2D exercise instruction cards */
+.exercise-guide{position:relative;overflow:hidden;margin:16px 0 18px;padding:12px 14px 10px;border:1px solid rgba(158,168,255,.2);border-radius:18px;background:radial-gradient(ellipse at 50% 0%,rgba(76,91,205,.23),transparent 70%),rgba(5,10,34,.58)}
+.guide-label{display:flex;justify-content:space-between;align-items:center;color:#aeb8ff;font-size:8px;font-weight:800;letter-spacing:1.5px}
+.guide-label i{font-style:normal;color:#72e0b0;font-size:7px;letter-spacing:1px}
+.exercise-guide svg{display:block;width:100%;height:auto;max-height:190px;margin:2px auto 0}
+.exercise-guide .guide-floor{stroke:rgba(158,168,204,.23);stroke-width:2;stroke-linecap:round}
+.exercise-guide .guide-wall{stroke:rgba(158,168,204,.35);stroke-width:5;stroke-linecap:round}
+.exercise-guide .guide-head{fill:#f0c9b2;stroke:#ffdcca;stroke-width:1.5}
+.exercise-guide .guide-body,.exercise-guide .guide-limb{fill:none;stroke:url(#guideGlow);stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
+.exercise-guide .guide-limb{stroke-width:9}
+.exercise-guide .guide-accent{fill:none;stroke:#72e0b0;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.exercise-guide p{margin:0;text-align:center;color:#b5bfdf;font-size:10px;line-height:1.5}
+.guide-wall-sit .guide-body,.guide-wall-sit .guide-limb{animation:wallSitBreath 3s ease-in-out infinite}
+.guide-plank .guide-body,.guide-plank .guide-limb{animation:plankBreath 2.8s ease-in-out infinite}
+.guide-glute-bridge .guide-body{transform-box:fill-box;transform-origin:center;animation:bridgeLift 2.8s ease-in-out infinite}
+.guide-chest-press .guide-accent{animation:pressPulse 1.8s ease-in-out infinite}
+.guide-biceps-hold .guide-limb{animation:flexPulse 2.2s ease-in-out infinite}
+.guide-bird-dog .guide-moving-arm{animation:birdDogArm 2.6s ease-in-out infinite}
+.guide-bird-dog .guide-moving-leg{animation:birdDogLeg 2.6s ease-in-out infinite}
+.exercise-guide.compact{max-width:390px;margin:18px auto 4px;padding:9px 12px 8px}
+.exercise-guide.compact svg{max-height:135px}
+.exercise-guide.compact p{font-size:9px}
+@keyframes wallSitBreath{0%,100%{transform:translateY(0)}50%{transform:translateY(1.5px)}}
+@keyframes plankBreath{0%,100%{transform:translateY(0)}50%{transform:translateY(1px)}}
+@keyframes bridgeLift{0%,100%{translate:0 3px}50%{translate:0 -3px}}
+@keyframes pressPulse{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1.05)}}
+@keyframes flexPulse{0%,100%{stroke-width:9}50%{stroke-width:10.5}}
+@keyframes birdDogArm{0%,100%{transform:translateY(2px)}50%{transform:translateY(-2px)}}
+@keyframes birdDogLeg{0%,100%{transform:translateY(-2px)}50%{transform:translateY(2px)}}
+@media(prefers-reduced-motion:reduce){.exercise-guide *{animation:none!important}}
