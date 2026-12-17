@@ -47,14 +47,18 @@ export default function App() {
     const next = [{id:crypto.randomUUID(),date:new Date().toISOString(),seconds:selected.duration,exercise:selected.name},...sessions]
     setSessions(next);localStorage.setItem('iso-train:sessions',JSON.stringify(next));setFinished(false);setRunning(false);setTab('progress')
   }
-  const totalMinutes = Math.round(sessions.reduce((sum,s)=>sum+s.seconds,0)/60)\n  const weekStart = new Date()\n  weekStart.setHours(0,0,0,0)\n  weekStart.setDate(weekStart.getDate() - ((weekStart.getDay() + 6) % 7))\n  const weeklySessions = sessions.filter(session => new Date(session.date) >= weekStart)
+  const totalMinutes = Math.round(sessions.reduce((sum,s)=>sum+s.seconds,0)/60)
+  const weekStart = new Date()
+  weekStart.setHours(0,0,0,0)
+  weekStart.setDate(weekStart.getDate() - ((weekStart.getDay() + 6) % 7))
+  const weeklySessions = sessions.filter(session => new Date(session.date) >= weekStart)
 
   return <div className="app-shell">
     <header className="topbar"><div className="brand-mark"><span className="brand-symbol">I</span><span>ISO <b>TRAIN</b></span></div><span className="connection"><i/> {t('MODO LOCAL','LOCAL MODE')}</span></header>
     <main>
       {tab==='home' && <div className="page">
         <div className="welcome"><div><p className="eyebrow">ISO TRAIN · {t('TU ACTIVIDAD','YOUR ACTIVITY')}</p><h1>{t('Hola, atleta','Hello, athlete')}</h1><p className="muted">{t('Tu progreso comienza con una sesión.','Your progress starts with one session.')}</p></div><div className="avatar"><CircleUserRound/></div></div>
-        <section className="hero-card"><div className="card-top"><span>{t('OBJETIVO SEMANAL','WEEKLY GOAL')}</span><span className="pill">{weeklySessions.length} / 4</span></div><div className="big-number">{weeklySessions.length}<span> / 4</span></div><div className="progress"><i style={{width:Math.min(100,sessions.length/4*100)+'%'}}/></div><p className="subtle">{t('Sesiones completadas esta semana.','Sessions completed this week.')}</p></section>
+        <section className="hero-card"><div className="card-top"><span>{t('OBJETIVO SEMANAL','WEEKLY GOAL')}</span><span className="pill">{weeklySessions.length} / 4</span></div><div className="big-number">{weeklySessions.length}<span> / 4</span></div><div className="progress"><i style={{width:Math.min(100,weeklySessions.length/4*100)+'%'}}/></div><p className="subtle">{t('Sesiones completadas esta semana.','Sessions completed this week.')}</p></section>
         <div className="stats"><Stat icon={<Clock3/>} value={totalMinutes+' min'} label={t('Tiempo entrenado','Training time')}/><Stat icon={<Flame/>} value={String(sessions.length)} label={t('Sesiones','Sessions')}/></div>
         <section className="section"><div className="section-heading"><h2>{t('Entrenamiento sugerido','Suggested workout')}</h2><span className="tag">6 MOVES</span></div><div className="routine-card"><div className="routine-art"><Activity size={34}/></div><div className="routine-info"><h3>Full Body Isometric</h3><p>{t('6 ejercicios · sesión inicial','6 exercises · starter session')}</p><button className="primary small" onClick={()=>begin(exercises[0])}><Play size={15} fill="currentColor"/>{t('Iniciar','Start')}</button></div></div></section>
         <section className="section"><div className="section-heading"><h2>{t('Explora ejercicios','Explore exercises')}</h2><button className="text-button" onClick={()=>setTab('exercises')}>{t('Ver todos','See all')} <ChevronRight size={15}/></button></div><p className="muted">{t('Consulta el catálogo y elige un ejercicio para practicar.','Browse the library and choose an exercise to practice.')}</p></section>
