@@ -74,7 +74,7 @@ export default function App() {
 
 function ExerciseGuide({ exercise, compact = false }: { exercise: Exercise; compact?: boolean }) {
   const pose = exercise.id
-  return <div className={\`exercise-guide guide-\${pose} \${compact ? 'compact' : ''}\`} role="img" aria-label={\`Ilustración animada de cómo realizar \${exercise.name}\`}>
+  return <div className={`exercise-guide guide-${pose} ${compact ? 'compact' : ''}`} role="img" aria-label={`Ilustración animada de cómo realizar ${exercise.name}`}>
     <div className="guide-label"><span>GUÍA DE MOVIMIENTO</span><i><span className="guide-live-dot"/> MOVIMIENTO</i></div>
     <svg viewBox="0 0 340 190" aria-hidden="true">
       <defs>
