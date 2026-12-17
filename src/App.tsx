@@ -74,55 +74,82 @@ export default function App() {
 
 function ExerciseGuide({ exercise, compact = false }: { exercise: Exercise; compact?: boolean }) {
   const pose = exercise.id
-  return <div className={`exercise-guide guide-${pose} ${compact ? 'compact' : ''}`} role="img" aria-label={`Ilustración animada de cómo realizar ${exercise.name}`}>
-    <div className="guide-label"><span>GUÍA DE MOVIMIENTO</span><i>ANIMACIÓN</i></div>
-    <svg viewBox="0 0 320 176" aria-hidden="true">
-      <defs><linearGradient id="guideGlow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#9aa5ff"/><stop offset="1" stopColor="#5363db"/></linearGradient></defs>
-      <path className="guide-floor" d="M20 148H300"/>
+  return <div className={\`exercise-guide guide-\${pose} \${compact ? 'compact' : ''}\`} role="img" aria-label={\`Ilustración animada de cómo realizar \${exercise.name}\`}>
+    <div className="guide-label"><span>GUÍA DE MOVIMIENTO</span><i><span className="guide-live-dot"/> MOVIMIENTO</i></div>
+    <svg viewBox="0 0 340 190" aria-hidden="true">
+      <defs>
+        <linearGradient id="personFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#c4caff"/><stop offset="1" stopColor="#7785f5"/></linearGradient>
+        <linearGradient id="skinFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffd9c2"/><stop offset="1" stopColor="#dba88f"/></linearGradient>
+        <radialGradient id="sceneGlow"><stop stopColor="#6677ff" stopOpacity=".22"/><stop offset="1" stopColor="#6677ff" stopOpacity="0"/></radialGradient>
+      </defs>
+      <ellipse cx="170" cy="155" rx="132" ry="20" fill="url(#sceneGlow)"/>
+      <path className="guide-floor" d="M24 158H316"/>
       {pose === 'wall-sit' && <>
-        <path className="guide-wall" d="M72 20V148"/>
-        <circle className="guide-head" cx="120" cy="40" r="12"/>
-        <path className="guide-body" d="M119 54L119 92L151 108L151 137"/>
-        <path className="guide-limb" d="M119 64L91 83L91 105M119 92L151 108L183 108L183 137"/>
-        <path className="guide-limb" d="M151 137H137M183 137H198"/>
+        <path className="guide-wall" d="M83 24V158"/>
+        <path className="guide-body" d="M126 62 Q119 80 123 103 L163 115"/>
+        <path className="guide-limb" d="M123 101L174 105L220 105L220 150"/>
+        <path className="guide-limb" d="M220 150L204 150M220 150L236 150"/>
+        <path className="guide-limb" d="M130 73L106 94L108 115"/>
+        <circle className="guide-joint" cx="123" cy="102" r="6"/><circle className="guide-joint" cx="174" cy="105" r="6"/>
+        <circle className="guide-head" cx="130" cy="45" r="13"/>
+        <path className="guide-hair" d="M118 43Q119 27 134 31Q145 34 143 45" />
+        <path className="guide-limb" d="M108 115L102 119"/>
+        <path className="guide-foot" d="M207 150H237"/>
       </>}
       {pose === 'plank' && <>
-        <circle className="guide-head" cx="265" cy="83" r="11"/>
-        <path className="guide-body" d="M252 88L105 103"/>
-        <path className="guide-limb" d="M224 91L212 137M190 95L180 137M105 103L75 137M91 104L61 137"/>
-        <path className="guide-limb" d="M212 137H225M180 137H193M75 137H87M61 137H73"/>
+        <path className="guide-body" d="M85 91Q112 82 143 86L218 94"/>
+        <circle className="guide-head" cx="70" cy="87" r="12"/>
+        <path className="guide-hair" d="M59 82Q64 69 78 75"/>
+        <path className="guide-limb" d="M111 89L91 128L80 151M128 88L110 128L101 151"/>
+        <path className="guide-limb" d="M214 94L246 125L274 151M226 95L258 126L289 151"/>
+        <circle className="guide-joint" cx="91" cy="128" r="5"/><circle className="guide-joint" cx="246" cy="125" r="5"/>
+        <path className="guide-foot" d="M72 151H91M272 151H295"/>
+        <path className="guide-accent" d="M99 68H222"/>
       </>}
       {pose === 'glute-bridge' && <>
-        <circle className="guide-head" cx="55" cy="116" r="11"/>
-        <path className="guide-body" d="M68 117L123 115L177 77L230 111"/>
-        <path className="guide-limb" d="M230 111L247 137L265 137M177 77L193 112L193 137"/>
-        <path className="guide-limb" d="M247 137H262M193 137H208"/>
+        <circle className="guide-head" cx="57" cy="130" r="12"/>
+        <path className="guide-hair" d="M47 124Q49 112 62 117"/>
+        <path className="guide-body" d="M70 132L119 130Q143 128 165 103Q182 88 205 103L244 130"/>
+        <path className="guide-limb" d="M244 130L259 153L285 153M204 104L218 133L216 153"/>
+        <path className="guide-foot" d="M257 153H288M207 153H226"/>
+        <circle className="guide-joint" cx="165" cy="103" r="6"/>
+        <path className="guide-accent" d="M151 88Q169 69 188 83"/>
       </>}
       {pose === 'chest-press' && <>
-        <circle className="guide-head" cx="160" cy="35" r="12"/>
-        <path className="guide-body" d="M160 49V111"/>
-        <path className="guide-limb" d="M160 65L128 81L160 91L192 81L160 65"/>
-        <path className="guide-limb" d="M160 111L140 145M160 111L180 145"/>
-        <path className="guide-accent" d="M145 81L160 91L175 81"/>
+        <circle className="guide-head" cx="170" cy="34" r="13"/>
+        <path className="guide-hair" d="M158 31Q161 17 174 21Q183 23 183 34"/>
+        <path className="guide-body" d="M170 49L170 111"/>
+        <path className="guide-limb" d="M170 64L139 76L160 88L170 81L180 88L201 76L170 64"/>
+        <path className="guide-limb" d="M170 111L150 151M170 111L190 151"/>
+        <circle className="guide-joint" cx="139" cy="76" r="5"/><circle className="guide-joint" cx="201" cy="76" r="5"/>
+        <path className="guide-accent" d="M157 88L170 94L183 88"/>
+        <path className="guide-foot" d="M138 153H157M183 153H202"/>
       </>}
       {pose === 'biceps-hold' && <>
-        <circle className="guide-head" cx="160" cy="35" r="12"/>
-        <path className="guide-body" d="M160 49V112"/>
-        <path className="guide-limb" d="M160 65L124 82L124 59L140 49M160 65L196 82L196 59L180 49"/>
-        <path className="guide-limb" d="M160 112L140 145M160 112L180 145"/>
-        <path className="guide-accent" d="M124 59Q132 43 140 49M196 59Q188 43 180 49"/>
+        <circle className="guide-head" cx="170" cy="34" r="13"/>
+        <path className="guide-hair" d="M158 31Q161 17 174 21Q183 23 183 34"/>
+        <path className="guide-body" d="M170 49L170 112"/>
+        <path className="guide-limb" d="M170 64L139 79L139 49L153 43M170 64L201 79L201 49L187 43"/>
+        <circle className="guide-joint" cx="139" cy="79" r="6"/><circle className="guide-joint" cx="201" cy="79" r="6"/>
+        <path className="guide-limb" d="M139 49L145 40M201 49L195 40"/>
+        <path className="guide-limb" d="M170 112L150 151M170 112L190 151"/>
+        <path className="guide-accent" d="M119 45Q128 32 143 35M221 45Q212 32 197 35"/>
+        <path className="guide-foot" d="M138 153H157M183 153H202"/>
       </>}
       {pose === 'bird-dog' && <>
-        <circle className="guide-head" cx="88" cy="75" r="10"/>
-        <path className="guide-body" d="M100 82L205 82"/>
-        <path className="guide-limb" d="M122 82L108 128L83 128M188 82L202 128L226 128"/>
-        <path className="guide-limb guide-moving-arm" d="M112 84L66 55L35 55"/>
-        <path className="guide-limb guide-moving-leg" d="M205 82L252 54L287 54"/>
+        <circle className="guide-head" cx="86" cy="76" r="11"/>
+        <path className="guide-hair" d="M77 70Q83 59 94 67"/>
+        <path className="guide-body" d="M99 83Q150 77 205 84"/>
+        <path className="guide-limb" d="M123 82L109 126L87 151M191 84L205 126L225 151"/>
+        <path className="guide-limb guide-moving-arm" d="M113 82L72 53L37 53"/>
+        <path className="guide-limb guide-moving-leg" d="M205 84L250 55L293 55"/>
+        <circle className="guide-joint" cx="109" cy="126" r="5"/><circle className="guide-joint" cx="205" cy="126" r="5"/>
+        <path className="guide-foot" d="M76 151H96M216 151H236"/>
+        <path className="guide-accent" d="M35 40H70M270 42H300"/>
       </>}
     </svg>
-    <p>{pose === 'wall-sit' ? 'Apoya la espalda y flexiona las rodillas.' : pose === 'plank' ? 'Alinea hombros, cadera y tobillos.' : pose === 'glute-bridge' ? 'Eleva la cadera y contrae glúteos.' : pose === 'chest-press' ? 'Junta las palmas y presiona.' : pose === 'biceps-hold' ? 'Flexiona los codos y mantén la tensión.' : 'Extiende brazo y pierna contrarios.'}</p>
+    <p>{pose === 'wall-sit' ? 'Espalda apoyada, muslos casi paralelos al suelo.' : pose === 'plank' ? 'Mantén cabeza, espalda y cadera alineadas.' : pose === 'glute-bridge' ? 'Eleva la pelvis formando una línea entre hombros y rodillas.' : pose === 'chest-press' ? 'Presiona las palmas frente al pecho sin elevar hombros.' : pose === 'biceps-hold' ? 'Mantén los codos flexionados y pegados al cuerpo.' : 'Extiende brazo y pierna opuestos sin girar la cadera.'}</p>
   </div>
 }
-
 function Stat({icon,value,label}:{icon:ReactNode,value:string,label:string}) { return <div className="stat-card"><span className="stat-icon">{icon}</span><strong>{value}</strong><small>{label}</small></div> }
 function NavIcon({tab}:{tab:Tab}) { const props={size:19,strokeWidth:2}; return tab==='home'?<Home {...props}/>:tab==='exercises'?<Dumbbell {...props}/>:tab==='train'?<Timer {...props}/>:tab==='progress'?<BarChart3 {...props}/>:<CircleUserRound {...props}/> }
